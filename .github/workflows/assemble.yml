@@ -1,0 +1,29 @@
+name: Assemble verified Bluechat build 9
+on:
+  push:
+    branches: [staging/verified-181]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: release
+      - name: Verify byte identity and prepare release commit
+        run: |
+          set -euo pipefail
+          test "$(git -C release rev-parse HEAD)" = 85b397e95cceece7a05dc711647cf3dcff398804
+          cat parts/part-* > release/app-release.apk
+          echo '64e51a970ba47426be2da1f0f91cfa2a9d556103692eff953d5da6b36cb18996  release/app-release.apk' | sha256sum -c -
+          cp release.json release/release.json
+          cd release
+          test "$(git hash-object app-release.apk)" = 607d526f0286e7ff1b461733903df9224939cac7
+          git add app-release.apk release.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Promote verified Bluechat v1.8.1+9 APK'
+          git push origin HEAD:refs/heads/candidate/v1.8.1
