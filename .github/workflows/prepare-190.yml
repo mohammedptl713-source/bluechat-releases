@@ -1,0 +1,29 @@
+name: Prepare verified 1.9.0 APK
+on:
+  push:
+    branches: [stage/v1.9.0]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Check archive, APK and create clean release candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 05875f4266c9aadb311d308af5deb8c74862c900
+          cat parts/part-* > "$RUNNER_TEMP/apk.zip"
+          echo "0f5bbe13fe6ec8997df29b62191d433165142b3a285b24866928c724addaaf83  $RUNNER_TEMP/apk.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/apk.zip" app-release.apk > app-release.apk
+          echo 'fe6b177e92f38603ce3957424e181d225028dea03ffd8e005819d31ee7a28cdb  app-release.apk' | sha256sum -c -
+          test "$(git hash-object app-release.apk)" = a145aa873d5b1d93213db2f3cb40461be6a2a1a7
+          printf '{\n  "version": "1.9.0",\n  "buildNumber": 10\n}\n' > release.json
+          git read-tree HEAD^
+          git add app-release.apk release.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          candidate=$(git commit-tree "$(git write-tree)" -p HEAD^ -m 'Promote verified Bluechat v1.9.0+10 APK')
+          git push origin "$candidate:refs/heads/candidate/v1.9.0"
