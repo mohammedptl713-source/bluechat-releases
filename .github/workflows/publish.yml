@@ -13,6 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Reassemble and verify large APK
+        if: ${{ hashFiles('app-release.apk') == '' }}
+        run: |
+          set -euo pipefail
+          cat parts/part-* > "$RUNNER_TEMP/release.zip"
+          echo "$(jq -er .archiveSha256 release.json)  $RUNNER_TEMP/release.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/release.zip" app-release.apk > app-release.apk
+          echo "$(jq -er .sha256 release.json)  app-release.apk" | sha256sum -c -
       - name: Read release metadata
         id: meta
         run: |
@@ -29,6 +37,7 @@ jobs:
           name: ${{ steps.meta.outputs.title }}
           body: |
             Public APK for Bluechat in-app auto-update.
+            Download the app-release.apk asset below to install or upgrade.
             SHA-256: `${{ steps.meta.outputs.sha256 }}`
           make_latest: "true"
           files: app-release.apk

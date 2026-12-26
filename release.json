@@ -1,4 +1,6 @@
 {
-  "version": "1.9.0",
-  "buildNumber": 10
+  "version": "2.0.0",
+  "buildNumber": 11,
+  "sha256": "95987602fe7e524ba2024858b7ab367879d9921247e9b521f2f1cb7f8505c2b2",
+  "archiveSha256": "73ba7d8d03129aed129b7dec0cde7642991e913eef5a2aefba914f926a193d2f"
 }
