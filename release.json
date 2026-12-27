@@ -1,6 +1,6 @@
 {
-  "version": "2.3.1",
-  "buildNumber": 18,
-  "sha256": "7de2954b79b0d3697d9255c2c615f8310b49863243099bd29d575dce4344b3de",
-  "archiveSha256": "6ad150eaca292d2e104a6a248d832bdcc412ce4b8d01ee144146443b043ce8a6"
+  "version": "2.3.2",
+  "buildNumber": 19,
+  "sha256": "4696cf7c829ea427ae25c07c888a28ec9d172b2fdde21817ed7af8bd113b47ac",
+  "archiveSha256": "ad7f8ecbed236692c5cdc6806a6d0548e44e7d7b9f9630707ff549e68864848a"
 }
