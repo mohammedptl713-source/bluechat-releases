@@ -1,6 +1,6 @@
 {
-  "version": "3.9.4",
-  "buildNumber": 41,
-  "sha256": "7e328230c810a2c0b1a39ffd6134eb6ef4a162197712e3888afad9f04b084b59",
-  "archiveSha256": "983f0b8c3922cf7fe2fa09dd2bc507aee1b30615fb4a743aee5e1cfd3971d867"
+  "version": "3.10.0",
+  "buildNumber": 42,
+  "sha256": "1ca8f203bc1baacb89bc38ba7fa6695d2f9f0aa978d4e773384bfb4441392404",
+  "archiveSha256": "635c87f38ae57f31204edfd32c91103aa3e70c19cddbaf98afd5f37d80eee1d4"
 }
